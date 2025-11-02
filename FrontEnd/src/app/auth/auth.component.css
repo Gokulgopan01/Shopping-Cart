@@ -1,0 +1,40 @@
+/* src/app/auth/auth.component.css */
+.auth-container {
+  display: flex;
+  height: 100vh;
+}
+
+.auth-half {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.login-half {
+  background-color: #fff;
+}
+
+.register-half {
+  background-color: #f8f8f8;
+}
+
+input {
+  margin: 0.5rem 0;
+  padding: 0.75rem;
+  width: 80%;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+button {
+  margin-top: 1rem;
+  padding: 0.75rem 2rem;
+  background: #ff6b6b;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}

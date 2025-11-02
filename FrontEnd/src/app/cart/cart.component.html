@@ -1,0 +1,44 @@
+<div class="cart-container">
+  <h2 class="cart-title">🛒 Your Cart</h2>
+
+  <div *ngIf="loading" class="loading">Loading...</div>
+
+  <!-- Empty cart -->
+  <div *ngIf="!loading && cartItems.length === 0" class="empty-cart">
+    <span class="material-icons empty-icon">shopping_cart</span>
+    <p>Your cart is empty.</p>
+    <button class="btn-shop">Shop Now</button>
+  </div>
+
+  <!-- Items -->
+  <div *ngIf="cartItems.length > 0">
+    <div *ngFor="let item of cartItems" class="cart-item">
+      <div class="item-info">
+        <img [src]="item.product.image" alt="product" class="item-image" />
+        <div>
+          <h3 class="item-name">{{ item.product.name }}</h3>
+          <p class="item-details">
+            Size: {{ item.product.size }} | Colour: {{ item.product.colour }}
+          </p>
+          <p class="item-price">₹{{ item.product.price }}</p>
+        </div>
+      </div>
+
+      <div class="item-actions">
+        <input type="number"
+               [(ngModel)]="item.quantity"
+               (change)="updateQuantity(item)"
+               min="1"
+               class="qty-input" />
+        <button (click)="removeItem(item)" class="btn-delete">
+          <span class="material-icons">delete</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="cart-footer">
+      <h3 class="total">Total: ₹{{ totalPrice }}</h3>
+      <button (click)="buyNow()" class="btn-buy">Buy Now</button>
+    </div>
+  </div>
+</div>

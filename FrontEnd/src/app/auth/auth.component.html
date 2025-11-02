@@ -1,0 +1,18 @@
+<div class="auth-container">
+  <!-- Login Section -->
+  <div class="auth-half login-half">
+    <h2>Sign In</h2>
+    <input type="email" [(ngModel)]="loginData.user_email" name="user_email">
+    <input type="password" placeholder="Password" [(ngModel)]="loginData.password" />
+    <button (click)="login()">Sign In</button>
+  </div>
+
+  <!-- Register Section -->
+  <div class="auth-half register-half">
+    <h2>Sign Up</h2>
+    <input type="text" placeholder="Name" [(ngModel)]="registerData.user_name" />
+    <input type="email" placeholder="Email" [(ngModel)]="registerData.user_email" />
+    <input type="password" placeholder="Password" [(ngModel)]="registerData.password" />
+    <button (click)="register()">Sign Up</button>
+  </div>
+</div>

@@ -1,0 +1,88 @@
+<!-- main container -->
+<div class="shop-container">
+
+  <!-- Floating Mobile Filters Button (outside main content) -->
+  <button class="mobile-menu-btn" (click)="toggleFilters()">
+    <span class="material-icons">menu</span>
+  </button>
+
+  <!-- Sidebar Filters -->
+  <aside class="shop-sidebar" [class.mobile-visible]="filtersOpen">
+    <div class="sidebar-section">
+      <h3>Browse by</h3>
+      <ul class="category-list">
+        <li><a href="#">All Products</a></li>
+        <li><a href="#">Best Sellers</a></li>
+        <li><a href="#">Jackets</a></li>
+        <li><a href="#">Loggings</a></li>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Shorts</a></li>
+        <li><a href="#">Sports Bras</a></li>
+        <li><a href="#">Tank Tops</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Filter by</h3>
+      <div class="filter-group">
+        <label>Price Range</label>
+        <div class="price-range">
+          <span>$0</span>
+          <input type="range" min="0" max="1000" step="100" 
+                 [(ngModel)]="filters.priceMax" (change)="applyFilters()">
+          <span>${{filters.priceMax}}</span>
+        </div>
+      </div>
+      <div class="filter-group">
+        <label>Color</label>
+        <input type="text" [(ngModel)]="filters.color" 
+               (input)="applyFilters()" placeholder="Filter by color">
+      </div>
+      <div class="filter-group">
+        <label>Size</label>
+        <input type="text" [(ngModel)]="filters.size" 
+               (input)="applyFilters()" placeholder="Filter by size">
+      </div>
+    </div>
+  </aside>
+
+  <!-- Overlay -->
+  <div class="sidebar-overlay" [class.active]="filtersOpen" (click)="toggleFilters()"></div>
+
+  <!-- Shop Main Content -->
+  <div class="shop-main">
+    <main class="shop-content" [class.shifted]="filtersOpen">
+      <div class="content-header">
+        <h1>All Products</h1>
+        <p>Find your best</p>
+        <div class="product-count">{{filteredProducts.length}} products</div>
+      </div>
+
+      @if (isLoading) {
+        <div class="loading-spinner">
+          <span class="material-icons">refresh</span>
+          Loading products...
+        </div>
+      } @else {
+        <div class="product-grid">
+          @for (product of filteredProducts; track product.id) {
+            <div class="product-card" (click)="viewProductDetails(product.id)">
+              <div class="product-image">
+                <img [src]="product.image" [alt]="product.name" loading="lazy">
+              </div>
+              <div class="product-info">
+                <h3>{{product.name}}</h3>
+                <div class="product-meta">
+                  <span class="price">${{product.price}}</span>
+                </div>
+                <button class="add-to-cart" (click)="$event.stopPropagation(); addToCart(product)">
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </main>
+  </div>
+</div>
